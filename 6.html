@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akansh | Certified Valentine 💘</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========== GLOBAL ========== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-snap-type:y mandatory;
+}
+
+body{
+    font-family:'Playfair Display', serif;
+    overflow-x:hidden;
+    color:#333;
+}
+
+/* ========== HEART ANIMATION BACKGROUND ========== */
+
+.heart-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,77,109,0.2), transparent 40%),
+                radial-gradient(circle at 70% 70%, rgba(255,0,128,0.15), transparent 40%);
+    animation: heartbeat 4s infinite alternate;
+    z-index:-1;
+}
+
+@keyframes heartbeat{
+    from{ transform:scale(1); opacity:0.8; }
+    to{ transform:scale(1.1); opacity:1; }
+}
+
+/* ========== NAVBAR ========== */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 80px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+
+.logo{
+    font-family:'Dancing Script', cursive;
+    font-size:28px;
+    color:#ff4d6d;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    margin-left:25px;
+    color:#333;
+    font-weight:500;
+}
+
+/* ========== SECTIONS ========== */
+
+section{
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:120px 100px;
+}
+
+.alt{
+    background:#fff5f7;
+}
+
+section h2{
+    font-family:'Dancing Script', cursive;
+    font-size:40px;
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+section p{
+    max-width:800px;
+    font-size:18px;
+    line-height:1.8;
+    margin-top:15px;
+}
+
+/* ========== HERO ========== */
+
+/* ========== HERO IMPROVED ========== */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 120px 100px;
+    background: linear-gradient(135deg, #ff4d6d, #c9184a, #720026);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative floating hearts pattern */
+.hero::before {
+    content: "💘 💕 ❤️ 💖 💞 💗";
+    position: absolute;
+    font-size: 60px;
+    opacity: 0.08;
+    top: 20%;
+    left: 10%;
+    animation: floatDecor 15s linear infinite;
+}
+
+@keyframes floatDecor {
+    0% { transform: translateY(0px) rotate(0deg); }
+    100% { transform: translateY(-200px) rotate(360deg); }
+}
+
+/* Glass effect content */
+.hero-content {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    max-width: 500px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+}
+
+.hero-content p {
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.hero-content button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #c9184a;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero-content button:hover {
+    transform: scale(1.05);
+}
+
+/* Profile Image */
+.hero-image img {
+    width: 280px;
+    border-radius: 50%;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    animation: floatImage 4s ease-in-out infinite alternate;
+}
+
+@keyframes floatImage {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-15px); }
+}
+
+
+/* ========== POLAROIDS ========== */
+
+.polaroids{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.polaroid{
+    background:white;
+    padding:15px;
+    width:220px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+.polaroid img{
+    width:100%;
+}
+
+.rotate-left{ transform:rotate(-8deg); }
+.rotate-right{ transform:rotate(8deg); }
+
+/* ========== BUTTONS ========== */
+
+.buttons{
+    margin-top:40px;
+    position:relative;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.yesBtn{
+    background:#ff4d6d;
+    color:white;
+    margin-right:20px;
+}
+
+.no-btn{
+    background:grey;
+    color:white;
+}
+
+/* ========== FOOTER ========== */
+
+footer{
+    background:#ff4d6d;
+    color:white;
+    padding:30px;
+    text-align:center;
+}
+/* ===== Floating Heart Particles ===== */
+
+.floating-hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+/* ===== Smooth Scroll ===== */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== Section Fade Animation ===== */
+section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s ease;
+}
+
+section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Floating Hearts Background ===== */
+.floating-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -40px;
+    animation: floatUp linear forwards;
+    opacity: 0;
+    filter: drop-shadow(0 0 8px rgba(255, 77, 109, 0.7));
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-110vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* YES button animation */
+#yesBtn {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#yesBtn.clicked {
+    transform: scale(1.2);
+    box-shadow: 0 0 25px rgba(255, 0, 100, 0.8);
+}
+
+/* Explosion hearts */
+.burst-heart {
+    position: fixed;
+    font-size: 24px;
+    pointer-events: none;
+    animation: burst 1s ease forwards;
+}
+
+@keyframes burst {
+    0% {
+        transform: translate(0, 0) scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x), var(--y)) scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+</style>
+</head>
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* ===== Floating Hearts ===== */
+    const container = document.querySelector(".floating-hearts");
+    const heartTypes = ["❤", "💖", "💘", "💝", "💗"];
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+
+        heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 18) + "px";
+        heart.style.animationDuration = (Math.random() * 4 + 5) + "s";
+
+        container.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9000);
+    }
+
+    setInterval(createHeart, 500);
+
+    /* ===== Scroll Fade Animation ===== */
+    const sections = document.querySelectorAll("section");
+
+    function revealSections() {
+        const triggerBottom = window.innerHeight * 0.85;
+
+        sections.forEach(section => {
+            const sectionTop = section.getBoundingClientRect().top;
+
+            if (sectionTop < triggerBottom) {
+                section.classList.add("show");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revealSections);
+    revealSections();
+
+});
+
+
+const yesBtn = document.getElementById("yesBtn");
+
+yesBtn.addEventListener("click", function () {
+
+    // Button pop animation
+    yesBtn.classList.add("clicked");
+    setTimeout(() => {
+        yesBtn.classList.remove("clicked");
+    }, 300);
+
+    // Heart burst effect
+    for (let i = 0; i < 15; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("burst-heart");
+        heart.innerHTML = "💖";
+
+        const rect = yesBtn.getBoundingClientRect();
+        heart.style.left = rect.left + rect.width / 2 + "px";
+        heart.style.top = rect.top + rect.height / 2 + "px";
+
+        // Random direction
+        const x = (Math.random() - 0.5) * 300 + "px";
+        const y = (Math.random() - 0.5) * 300 + "px";
+
+        heart.style.setProperty("--x", x);
+        heart.style.setProperty("--y", y);
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    }
+
+});
+
+
+
+</script>
+
+<body>
+
+<div class="heart-bg"></div>
+<div class="floating-hearts"></div>
+
+
+<nav>
+    <h2 class="logo">My Dating Portfolio 💘</h2>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#traits">Traits</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#question">Question</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    
+    <div class="hero-content">
+        <h1>Hi, I’m Akansh 👋</h1>
+
+        <p class="tagline">
+            6'1" | Elite Music Taste | Travel Soul | Spiritual Mindset
+        </p>
+
+        <p>
+            Tall enough to reach the top shelf.
+            Mature enough to communicate properly.
+            Rare combination.
+        </p>
+
+        <button onclick="document.getElementById('traits').scrollIntoView()">
+            Explore My Personality 💘
+        </button>
+    </div>
+
+ 
+
+</section>
+
+
+<!-- TRAITS -->
+<section id="traits" class="alt">
+    <h2>✨ Personality Highlights</h2>
+
+    <p>
+        Limited edition personality. Not mass-produced.
+        Built with confidence, humour and emotional intelligence.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>📏 6'1 Energy</h3>
+            <p>Height included. Ego excluded.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎤 Smooth Communicator</h3>
+            <p>Fluent in deep talks & random nonsense. No dry replies.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎵 Music Curator</h3>
+            <p>I don’t send “wyd?”. I send playlists.</p>
+        </div>
+
+        <div class="card">
+            <h3>✈️ Travel Mode ON</h3>
+            <p>Mountains > drama. Sunsets > arguments.</p>
+        </div>
+
+        <div class="card">
+            <h3>🧘 Spiritual but Chill</h3>
+            <p>Believes in karma. Avoids negativity like spam emails.</p>
+        </div>
+    </div>
+
+    <p style="margin-top:40px;">
+        In short: emotionally stable, respectfully funny, and tall.
+        That’s a powerful combination.
+    </p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>💖 Why This Website Exists</h2>
+
+    <p>
+        Because good men don’t advertise themselves properly.
+        So I made a landing page.
+    </p>
+
+    <p>
+        I don’t ghost. I communicate.
+        I don’t compete. I support.
+        I don’t reply “k”.
+    </p>
+
+    <p>
+        Premium boyfriend material.
+        No subscription required.
+    </p>
+
+    <div class="polaroids">
+        <div class="polaroid rotate-left">
+            <img src="Travel.jpg">
+            <p>Travel Mode ✈️</p>
+        </div>
+
+        <div class="polaroid rotate-right">
+            <img src="Music.jpg">
+            <p>Music Nights 🎧</p>
+        </div>
+    </div>
+</section>
+
+<!-- QUESTION -->
+<section id="question" class="alt">
+    <h2>So… Will You Be My Valentine? 💘</h2>
+
+    <div class="buttons">
+        <button class="yesBtn" onclick="alert('Best decision of your life 😌💖')">
+            Yes 💕
+        </button>
+
+        <button class="no-btn" id="noBtn">
+            No 😢
+        </button>
+    </div>
+</section>
+
+<footer>
+    Built with charm, humour & zero toxic energy 💘
+</footer>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function(){
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
